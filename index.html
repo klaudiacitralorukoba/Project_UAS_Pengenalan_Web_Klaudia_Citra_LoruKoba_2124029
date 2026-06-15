@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Akademik Interaktif</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- 
+    POIN 1: STRUKTUR MAKRO
+    Elemen utama dashboard menggunakan CSS Grid.
+    Di dalamnya terdapat Header, Sidebar, Main Content, dan Footer.
+  -->
+  <div class="dashboard-layout">
+
+    <!-- POIN 1: HEADER -->
+    <header class="site-header">
+      <div class="brand-wrap">
+        <button class="menu-toggle" id="menuToggle" aria-label="Buka atau tutup menu">☰</button>
+        <div class="brand-mark">DA</div>
+        <div>
+          <h1>Dashboard Akademik</h1>
+          <p>Pusat pemantauan aktivitas kuliah dan tugas mahasiswa</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <label class="search-box" for="searchInput">
+          <span>🔎</span>
+          <input id="searchInput" type="search" placeholder="Cari menu, tugas, atau mata kuliah" />
+        </label>
+
+        <button class="notification-button" type="button">3 Notifikasi</button>
+
+        <div class="profile-chip">
+          <span>HL</span>
+          <strong>Mahasiswa</strong>
+        </div>
+      </div>
+    </header>
+
+    <!-- POIN 1: SIDEBAR NAVIGASI -->
+    <aside class="sidebar" id="sidebar">
+      <nav class="side-nav" aria-label="Navigasi dashboard">
+        <a href="#overview" class="active">Overview</a>
+        <a href="#statistik">Statistik</a>
+        <a href="#jadwal">Jadwal</a>
+        <a href="#tugas">Tugas</a>
+        <a href="#aktivitas">Aktivitas</a>
+      </nav>
+    </aside>
+
+    <!-- POIN 1: MAIN CONTENT AREA -->
+    <main class="main-content">
+
+      <section id="overview" class="hero-panel searchable" data-keywords="overview ringkasan dashboard akademik">
+        <div>
+          <p class="section-label">Overview</p>
+          <h2>Selamat datang di Dashboard Akademik</h2>
+          <p>
+            Dashboard ini menampilkan ringkasan tugas, jadwal, progres belajar,
+            dan aktivitas akademik dalam satu halaman responsif.
+          </p>
+        </div>
+
+        <button class="primary-button" type="button">Unduh Laporan</button>
+      </section>
+
+      <section id="statistik" class="stats-grid searchable" data-keywords="statistik total kelas tugas nilai kehadiran">
+        <article class="stat-card">
+          <div>
+            <span class="stat-icon">📚</span>
+            <p>Total Mata Kuliah</p>
+          </div>
+          <strong>6</strong>
+          <small>Aktif semester ini</small>
+        </article>
+
+        <article class="stat-card">
+          <div>
+            <span class="stat-icon">📝</span>
+            <p>Tugas Berjalan</p>
+          </div>
+          <strong>4</strong>
+          <small>2 mendekati tenggat</small>
+        </article>
+
+        <article class="stat-card">
+          <div>
+            <span class="stat-icon">📈</span>
+            <p>Rata-Rata Nilai</p>
+          </div>
+          <strong>88</strong>
+          <small>Naik 5 poin</small>
+        </article>
+
+        <article class="stat-card">
+          <div>
+            <span class="stat-icon">✅</span>
+            <p>Kehadiran</p>
+          </div>
+          <strong>94%</strong>
+          <small>Stabil bulan ini</small>
+        </article>
+      </section>
+
+      <section class="content-grid">
+
+        <article class="panel chart-panel searchable" data-keywords="grafik progres belajar mata kuliah">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Progres</p>
+              <h2>Progres Belajar</h2>
+            </div>
+
+            <button class="ghost-button" type="button">Detail</button>
+          </div>
+
+          <div class="bar-chart" aria-label="Grafik progres belajar">
+            <div class="bar-item">
+              <span style="height: 72%"></span>
+              <p>Web</p>
+            </div>
+
+            <div class="bar-item">
+              <span style="height: 58%"></span>
+              <p>Basis Data</p>
+            </div>
+
+            <div class="bar-item">
+              <span style="height: 82%"></span>
+              <p>AI</p>
+            </div>
+
+            <div class="bar-item">
+              <span style="height: 64%"></span>
+              <p>RPL</p>
+            </div>
+
+            <div class="bar-item">
+              <span style="height: 90%"></span>
+              <p>UI/UX</p>
+            </div>
+          </div>
+        </article>
+
+        <article id="jadwal" class="panel searchable" data-keywords="jadwal kuliah kelas dosen waktu">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Jadwal</p>
+              <h2>Jadwal Hari Ini</h2>
+            </div>
+
+            <span class="badge">3 Kelas</span>
+          </div>
+
+          <div class="schedule-list">
+            <div class="schedule-item">
+              <time>08.00</time>
+              <div>
+                <strong>Pemrograman Web</strong>
+                <p>Lab Komputer 2</p>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <time>10.20</time>
+              <div>
+                <strong>Basis Data</strong>
+                <p>Ruang B-204</p>
+              </div>
+            </div>
+
+            <div class="schedule-item">
+              <time>13.00</time>
+              <div>
+                <strong>Interaksi Manusia Komputer</strong>
+                <p>Ruang C-101</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article id="tugas" class="panel searchable" data-keywords="tugas deadline pengumpulan project akhir responsive web layout">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Tugas</p>
+              <h2>Daftar Tugas</h2>
+            </div>
+
+            <button class="ghost-button" id="resetTasks" type="button">Reset</button>
+          </div>
+
+          <div class="task-list">
+            <label class="task-item">
+              <input type="checkbox" checked />
+              <span>Desain struktur Grid utama</span>
+              <small>Selesai</small>
+            </label>
+
+            <label class="task-item">
+              <input type="checkbox" checked />
+              <span>Buat komponen Flexbox</span>
+              <small>Selesai</small>
+            </label>
+
+            <label class="task-item">
+              <input type="checkbox" />
+              <span>Uji tampilan mobile</span>
+              <small>Hari ini</small>
+            </label>
+
+            <label class="task-item">
+              <input type="checkbox" />
+              <span>Upload ke GitHub</span>
+              <small>Deadline</small>
+            </label>
+          </div>
+        </article>
+
+        <article id="aktivitas" class="panel searchable" data-keywords="aktivitas log riwayat akademik terbaru">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Aktivitas</p>
+              <h2>Aktivitas Terbaru</h2>
+            </div>
+          </div>
+
+          <div class="activity-list">
+            <div class="activity-item">
+              <span></span>
+              <p>Nilai kuis Pemrograman Web berhasil diperbarui.</p>
+            </div>
+
+            <div class="activity-item">
+              <span></span>
+              <p>Pengingat tugas Project Akhir ditambahkan.</p>
+            </div>
+
+            <div class="activity-item">
+              <span></span>
+              <p>Jadwal kelas Basis Data berubah ke ruang B-204.</p>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- POIN 1: FOOTER -->
+    <footer class="site-footer">
+      <p>© 2026 Dashboard Akademik. Dibuat dengan CSS Grid, Flexbox, HTML, CSS, dan JavaScript murni.</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

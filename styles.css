@@ -1,0 +1,560 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #fff5f8;
+  color: #333;
+}
+
+/* =====================================================
+   POIN 1: STRUKTUR MAKRO MENGGUNAKAN CSS GRID
+   Layout utama memakai struktur Dashboard modern.
+   Terdapat Header, Sidebar, Main Content, dan Footer.
+   Bagian ini memakai grid-template-areas.
+===================================================== */
+
+.dashboard-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.site-header {
+  grid-area: header;
+}
+
+.sidebar {
+  grid-area: sidebar;
+}
+
+.main-content {
+  grid-area: main;
+}
+
+.site-footer {
+  grid-area: footer;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.site-header {
+  background: #f8a8c8;
+  color: white;
+  padding: 15px 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 1
+   Bagian ini mengatur logo, tombol menu, dan judul dashboard.
+===================================================== */
+
+.brand-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  color: #e75493;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-weight: bold;
+}
+
+.brand-wrap h1,
+.brand-wrap p {
+  margin: 0;
+}
+
+.brand-wrap h1 {
+  font-size: 20px;
+}
+
+.brand-wrap p {
+  font-size: 14px;
+}
+
+.menu-toggle {
+  display: none;
+  border: none;
+  background: white;
+  color: #e75493;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 2
+   Bagian ini mengatur form pencarian, tombol notifikasi, dan profil.
+===================================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.search-box {
+  background: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.search-box input {
+  border: none;
+  outline: none;
+  width: 210px;
+}
+
+.notification-button {
+  border: none;
+  background: white;
+  color: #e75493;
+  padding: 9px 13px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.profile-chip {
+  background: white;
+  color: #e75493;
+  padding: 7px 12px;
+  border-radius: 20px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-chip span {
+  background: #e75493;
+  color: white;
+  padding: 7px;
+  border-radius: 50%;
+  font-size: 12px;
+}
+
+/* =====================================================
+   SIDEBAR NAVIGASI PINK
+===================================================== */
+
+.sidebar {
+  background: #ffd6e7;
+  padding: 20px;
+}
+
+.side-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.side-nav a {
+  text-decoration: none;
+  color: #b83270;
+  background: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  background: #e75493;
+  color: white;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-content {
+  padding: 25px;
+}
+
+.hero-panel,
+.stat-card,
+.panel {
+  background: white;
+  border: 1px solid #ffd6e7;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(231, 84, 147, 0.12);
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 3
+   Bagian ini berada di Main Content.
+   Flexbox dipakai untuk mengatur teks sambutan dan tombol.
+===================================================== */
+
+.hero-panel {
+  padding: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.section-label {
+  margin: 0 0 5px;
+  color: #e75493;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.hero-panel h2,
+.panel h2 {
+  margin: 0;
+}
+
+.hero-panel p {
+  line-height: 1.5;
+}
+
+.primary-button,
+.ghost-button {
+  border: none;
+  background: #e75493;
+  color: white;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.ghost-button {
+  background: #ffd6e7;
+  color: #b83270;
+}
+
+/* =====================================================
+   CSS GRID TAMBAHAN
+   Bagian ini mengatur kartu statistik dalam beberapa kolom.
+===================================================== */
+
+.stats-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.stat-card {
+  padding: 18px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 4
+   Bagian ini berada di Main Content.
+   Flexbox dipakai untuk mengatur isi kartu statistik.
+===================================================== */
+
+.stat-card div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat-card p {
+  margin: 0;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 28px;
+  color: #e75493;
+}
+
+.stat-card small {
+  color: #777;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+/* =====================================================
+   CSS GRID TAMBAHAN
+   Bagian ini mengatur area konten bawah menjadi dua kolom.
+===================================================== */
+
+.content-grid {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 18px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 5
+   Bagian ini berada di Main Content.
+   Flexbox dipakai untuk mengatur judul panel dan tombol.
+===================================================== */
+
+.panel-header {
+  margin-bottom: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.badge {
+  background: #ffd6e7;
+  color: #b83270;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 6
+   Bagian ini berada di Main Content.
+   Flexbox dipakai untuk menyusun grafik batang.
+===================================================== */
+
+.bar-chart {
+  height: 220px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  border-top: 1px solid #ffd6e7;
+  padding-top: 15px;
+}
+
+.bar-item {
+  flex: 1;
+  height: 100%;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.bar-item span {
+  width: 100%;
+  background: #f8a8c8;
+  border-radius: 12px 12px 0 0;
+}
+
+.bar-item p {
+  font-size: 13px;
+  color: #666;
+}
+
+/* =====================================================
+   POIN 2: FLEXBOX 7
+   Bagian ini berada di Main Content.
+   Flexbox dipakai untuk daftar jadwal, tugas, dan aktivitas.
+===================================================== */
+
+.schedule-list,
+.task-list,
+.activity-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.schedule-item,
+.task-item,
+.activity-item {
+  border: 1px solid #ffd6e7;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.schedule-item time {
+  background: #ffd6e7;
+  color: #b83270;
+  padding: 8px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.schedule-item p,
+.activity-item p {
+  margin: 5px 0 0;
+  color: #666;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-item span {
+  flex: 1;
+}
+
+.task-item.done span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+.activity-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.activity-item span {
+  width: 10px;
+  height: 10px;
+  background: #e75493;
+  border-radius: 50%;
+  margin-top: 8px;
+  flex: 0 0 auto;
+}
+
+.site-footer {
+  background: #f8a8c8;
+  color: white;
+  text-align: center;
+  padding: 15px;
+}
+
+.hidden-by-search {
+  display: none;
+}
+
+/* =====================================================
+   POIN 3: RESPONSIVITAS TABLET
+   Saat layar tablet, layout tetap rapi.
+   Kartu statistik berubah dari 4 kolom menjadi 2 kolom.
+   Area konten bawah berubah menjadi 1 kolom.
+===================================================== */
+
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 190px 1fr;
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .header-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =====================================================
+   POIN 3: RESPONSIVITAS MOBILE
+   Saat layar kecil, struktur Grid berubah menjadi satu kolom.
+   Urutannya menjadi Header, Sidebar, Main Content, lalu Footer.
+===================================================== */
+
+@media (max-width: 650px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "header"
+      "sidebar"
+      "main"
+      "footer";
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar.open {
+    display: block;
+  }
+
+  .side-nav {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .side-nav a {
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-box input {
+    width: 100%;
+  }
+
+  .hero-panel {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .bar-chart {
+    height: 180px;
+  }
+
+  .schedule-item,
+  .task-item {
+    align-items: flex-start;
+  }
+}
